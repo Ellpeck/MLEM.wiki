@@ -1,6 +1,6 @@
 Welcome to the MLEM wiki!
 
-**(M)LEM (L)ibrary by (E)llpeck for (M)onoGame** serves as an addition to the game framework [MonoGame](https://www.monogame.net/) by supplying extension methods, quality of life improvements and additional features like a Ui system and easy input handling.
+**(M)LEM (L)ibrary by (E)llpeck for (M)onoGame** is an addition to the game framework [MonoGame](https://www.monogame.net/) that provides extension methods, quality of life improvements and additional features like a ui system and easy input handling.
 
 This wiki helps you to get started using MLEM, especially some of its more in-depth features like MLEM.Ui, which provides a cross-platform Ui system.
 
