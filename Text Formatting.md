@@ -2,6 +2,8 @@ The **MLEM** package contains a simple text formatting system that supports colo
 
 Text formatting makes use of [generic fonts](https://github.com/Ellpeck/MLEM/wiki/Font-Extensions).
 
+It should also be noted that [MLEM.Ui](https://github.com/Ellpeck/MLEM/wiki/MLEM.Ui)'s `Paragraph`s support text formatting out of the box.
+
 # Formatting codes
 To format your text, you can insert *formatting codes* into it. These codes are surrounded by `[]` by default, however these delimiters can be changed like so:
 ```cs
@@ -26,7 +28,7 @@ var text = "This is the [Blue]text[White] that should be [Wobbly]formatted[Unani
 var data = text.GetFormattingCodes(font);
 ```
 
-Additionally, you will need an *unformatted* version of the string you want to display. The reason behind this is twofold:
+Additionally, you will need an *unformatted* version of the string you want to display. There are two reasons for this:
 - Removing formatting data from the string each frame is unnecessarily expensive
 - You can use generic fonts' `SplitString` method to split the text you want to display into multiple lines without the text's lengths being tainted by the formatting codes within the string.
 
