@@ -56,10 +56,10 @@ The **anchor** of an element determines its position relative to its parent. To 
 
 This is an example of a simple information box with a paragraph of text, followed by a button to close the box:
 ```cs
-var box = new Panel(anchor, new Vector2(100, 1), Vector2.Zero, setHeightBasedOnChildren: true);
+var box = new Panel(Anchor.Center, new Vector2(100, 1), Vector2.Zero, setHeightBasedOnChildren: true);
 box.AddChild(new Paragraph(Anchor.AutoLeft, 1, "This is some example text!"));
 box.AddChild(new Button(Anchor.AutoCenter, new Vector2(0.5F, 20), "Okay") {
-    OnPressed = element => system.Remove("InfoBox"),
+    OnPressed = element => this.UiSystem.Remove("InfoBox"),
     PositionOffset = new Vector2(0, 1)
 });
 this.UiSystem.Add("InfoBox", box);
