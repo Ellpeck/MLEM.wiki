@@ -31,6 +31,26 @@ protected override void Draw(GameTime gameTime) {
 }
 ```
 
+# Text Input
+Text input is a bit weird in MonoGame. On Desktop devices, you have the `Window.TextInput` event that gets called automatically with the correct characters for the keys that you're pressing, even for non-American keyboards. However, this function doesn't just *not work* on other devices, it doesn't exist there at all. So, to make MLEM.Ui compatible with all devices without publishing a separate version for each MonoGame system, you have to set up the text input wrapper yourself, based on the system you're using MLEM.Ui with. This has to be one *before* initializing your `UiSystem`.
+
+DesktopGL:
+```cs
+TextInputWrapper.Current = new TextInputWrapper.DesktopGl<TextInputEventArgs>((w, c) => w.TextInput += c);
+```
+Mobile devices and consoles:
+```cs
+TextInputWrapper.Current = new TextInputWrapper.Mobile();
+```
+Other systems. Note that, for this implementation, its `Update()` method also has to be called every game update tick. It only supports an American keyboard layout due to the way that it is implemented:
+```cs
+TextInputWrapper.Current = new TextInputWrapper.Primitive();
+```
+If you're not using text input, you can just set the wrapper to a stub one like so:
+```cs
+TextInputWrapper.Current = new TextInputWrapper.None();
+```
+
 # Setting the style
 By default, MLEM.Ui's controls look pretty bland, since it doesn't ship with any fonts or textures for any of its controls. To change the style of your ui, simply expand your `new UntexturedStyle(this.SpriteBatch)` call to include fonts and textures of your choosing, for example:
 ```cs
